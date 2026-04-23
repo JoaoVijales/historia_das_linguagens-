@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>História das Linguagens de Programação</title>
+  <style>
+    /* ── Tokens ──────────────────────────────────────────────────────── */
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text-p: #e6edf3;
+      --text-s: #8b949e;
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+      --line-w: 2px;
+
+      /* family accent colours */
+      --c-imperative: #388bfd;
+      --c-oo: #3fb950;
+      --c-functional: #e3b341;
+      --c-scripting: #a371f7;
+      --c-modern: #f47067;
+      --c-logic: #f78166;
+      --c-special: #8b949e;
+
+      --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --r: 12px;
+      --transition: all 0.2s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text-p);
+      min-height: 100vh;
+    }
+
+    /* ── Header ──────────────────────────────────────────────────────── */
+    .site-header {
+      background: var(--bg);
+      padding: 96px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* colour glow */
+    .site-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 80% at 15% 30%, rgba(31, 111, 235, .22) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 80% at 85% 70%, rgba(63, 185, 80, .18) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 50% at 50% 110%, rgba(163, 113, 247, .12) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    /* subtle dot grid */
+    .site-header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+.site-header h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--accent-blue) 0%, #79c0ff 45%, var(--accent-green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding-bottom: 0.12em;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: #a8b3bf;
+      line-height: 1.75;
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+
+    /* stats strip */
+    .hero-stats-wrap {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(22, 27, 34, .75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 30px;
+      border-right: 1px solid var(--border);
+    }
+
+    .hero-stat:last-child {
+      border-right: none;
+    }
+
+    .hero-stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-p);
+      letter-spacing: -.03em;
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: .68rem;
+      font-weight: 600;
+      color: var(--text-s);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-top: 4px;
+    }
+
+    /* ── Controls bar ────────────────────────────────────────────────── */
+    .controls-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(13, 17, 23, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+
+    .controls-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .controls-row1 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* search */
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      flex: 1;
+      max-width: 300px;
+      transition: border-color .2s;
+    }
+
+    .search-wrap:focus-within {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(88, 166, 255, .15);
+    }
+
+    .search-wrap svg {
+      color: var(--text-s);
+      flex-shrink: 0;
+    }
+
+    #search-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-p);
+      font-family: var(--font);
+      font-size: .875rem;
+      width: 100%;
+      min-width: 0;
+    }
+
+    #search-input::placeholder {
+      color: var(--text-s);
+    }
+
+    .counter {
+      font-size: .78rem;
+      color: var(--text-s);
+      white-space: nowrap;
+      margin-left: auto;
+    }
+
+    .counter strong {
+      color: var(--text-p);
+    }
+
+    /* chips row — grid auto-fill adapts to any screen width */
+    .chips-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 6px;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-s);
+      font-size: .75rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+      user-select: none;
+      min-width: 0;
+    }
+
+    .chip:hover {
+      border-color: var(--text-s);
+      color: var(--text-p);
+    }
+
+    .chip.active {
+      border-color: var(--chip-color, var(--accent-blue));
+      color: var(--chip-color, var(--accent-blue));
+      background: rgba(88, 166, 255, .12);
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--chip-color, var(--text-s));
+      flex-shrink: 0;
+    }
+
+    /* ── Page body ───────────────────────────────────────────────────── */
+    .page-body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 16px 80px;
+    }
+
+    /* ── Timeline track ──────────────────────────────────────────────── */
+    .timeline-track {
+      position: relative;
+      padding-top: 8px;
+    }
+
+    /* Vertical centre line */
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: var(--line-w);
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, #1f6feb 0%, #388bfd 50%, #3fb950 100%);
+      border-radius: 2px;
+    }
+
+    /* ── Era badge ───────────────────────────────────────────────────── */
+    .era-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      margin: 32px 0 20px;
+    }
+
+    .era-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--text-s);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 12px;
+    }
+
+    /* ── Timeline event row ──────────────────────────────────────────── */
+    .tl-row {
+      display: grid;
+      grid-template-columns: 1fr 32px 1fr;
+      align-items: flex-start;
+      gap: 0;
+      padding: 10px 0;
+      position: relative;
+    }
+
+    /* The dot on the line */
+    .tl-dot {
+      position: absolute;
+      left: 50%;
+      top: 22px;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--dot-color, var(--accent-blue));
+      border: 2px solid var(--bg);
+      z-index: 3;
+      box-shadow: 0 0 0 2px var(--dot-color, var(--accent-blue));
+      transition: var(--transition);
+    }
+
+    /* Horizontal connector from dot to card */
+    .tl-connector-left,
+    .tl-connector-right {
+      position: absolute;
+      top: 22px;
+      height: 1px;
+      background: var(--dot-color, var(--border));
+      opacity: .4;
+      transform: translateY(-50%);
+      z-index: 1;
+      transition: var(--transition);
+    }
+
+    .tl-connector-left {
+      right: 50%;
+      width: calc(50% - 16px - 160px);
+    }
+
+    .tl-connector-right {
+      left: 50%;
+      width: calc(50% - 16px - 160px);
+    }
+
+    /* card sides */
+    .tl-left {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 28px;
+    }
+
+    .tl-right {
+      display: flex;
+      justify-content: flex-start;
+      padding-left: 28px;
+    }
+
+    .tl-center {
+      width: 32px;
+    }
+
+    /* ── Language card ───────────────────────────────────────────────── */
+    .lang-card {
+      max-width: 320px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 14px 12px;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+      transition: var(--transition);
+      will-change: transform;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .lang-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lang-card:hover {
+      transform: scale(1.02) translateY(-1px);
+      border-color: var(--card-color, var(--accent-blue));
+      box-shadow: 0 0 16px rgba(88, 166, 255, .18);
+    }
+
+    .lang-card.dimmed {
+      opacity: .15 !important;
+      transform: none !important;
+      pointer-events: none;
+    }
+
+    .lang-card.highlighted {
+      border-color: var(--card-color, var(--accent-blue));
+      box-shadow: 0 0 16px rgba(88, 166, 255, .22);
+    }
+
+    /* card header row */
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .card-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-p);
+      line-height: 1.2;
+    }
+
+    /* year badge */
+    .card-year {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--card-color, var(--accent-blue));
+      background: rgba(88, 166, 255, .1);
+      border: 1px solid rgba(88, 166, 255, .25);
+      border-radius: 20px;
+      padding: 2px 8px;
+      margin-bottom: 8px;
+    }
+
+    /* desc preview */
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-s);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    /* ── Inline expanded detail ─────────────────────────────────────── */
+    .card-detail {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height .35s ease, opacity .25s ease;
+      opacity: 0;
+    }
+
+    .card-detail.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    .card-detail-inner {
+      padding-top: 12px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-desc-full {
+      font-size: 13px;
+      color: var(--text-s);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .card-fam-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--card-color, var(--accent-blue));
+      background: rgba(88, 166, 255, .1);
+      border-radius: 20px;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+    }
+
+    .infl-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-s);
+      margin-bottom: 6px;
+    }
+
+    .infl-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .infl-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--border);
+      color: var(--text-s);
+    }
+
+    .card-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-s);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 6px;
+      line-height: 1;
+      transition: var(--transition);
+      display: none;
+    }
+
+    .lang-card.expanded .card-close {
+      display: block;
+    }
+
+    .card-close:hover {
+      background: rgba(255, 255, 255, .06);
+      color: var(--text-p);
+    }
+
+    /* When expanded, show full desc instead of clipped */
+    .lang-card.expanded .card-desc {
+      display: none;
+    }
+
+    /* ── Presentation mode ──────────────────────────────────────────── */
+    body.presenting .site-header,
+    body.presenting .controls-bar {
+      display: none;
+    }
+
+    body.presenting .card-detail.open {
+      max-height: none;
+    }
+
+
+    #present-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-s);
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(0,0,0,.4);
+    }
+
+    #present-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    body.presenting #present-btn {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      background: rgba(88, 166, 255, .1);
+    }
+
+    /* ── Responsive — mobile (< 640px) ──────────────────────────────── */
+    @media (max-width: 639px) {
+      .site-header {
+        padding: 64px 16px 48px;
+      }
+
+      .hero-stat {
+        padding: 12px 18px;
+      }
+
+      .hero-stat-value {
+        font-size: 1.25rem;
+      }
+
+      /* line moves to left edge */
+      .timeline-track::before {
+        left: 20px;
+        transform: none;
+      }
+
+      /* switch to single-column block layout */
+      .tl-row {
+        display: block;
+        position: relative;
+        padding: 8px 0 8px 52px;
+      }
+
+      /* hide only the center spacer */
+      .tl-center {
+        display: none;
+      }
+
+      /* both left and right cards flow normally in block layout */
+      .tl-left {
+        justify-content: flex-start;
+        padding-right: 0;
+      }
+
+      /* hide empty side containers so they don't add spacing */
+      .tl-left:empty,
+      .tl-right:empty {
+        display: none;
+      }
+
+      .tl-right {
+        padding-left: 0;
+        justify-content: flex-start;
+      }
+
+      /* dots relative to left line */
+      .tl-dot {
+        left: 20px;
+        top: 22px;
+      }
+
+      /* no connector on mobile — line is right there */
+      .tl-connector-left,
+      .tl-connector-right {
+        display: none;
+      }
+
+      .lang-card {
+        max-width: 100%;
+      }
+
+      .era-row {
+        justify-content: flex-start;
+        padding-left: 52px;
+      }
+
+      .search-wrap {
+        max-width: 100%;
+      }
+
+      .counter {
+        font-size: .72rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Header ───────────────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>História das Linguagens<br>de Programação</h1>
+      <p class="hero-sub">Uma jornada de 80 anos — dos cartões perfurados ao código moderno.<br>
+        Clique em qualquer linguagem para explorar sua história e influências.</p>
+      <div class="hero-stats-wrap">
+        <div class="hero-stat">
+          <span class="hero-stat-value" id="total-count">32</span>
+          <span class="hero-stat-label">Linguagens</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">1943</span>
+          <span class="hero-stat-label">Início</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">6</span>
+          <span class="hero-stat-label">Paradigmas</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">80+</span>
+          <span class="hero-stat-label">Anos</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Controls ─────────────────────────────────────────────────────── -->
+  <div class="controls-bar">
+    <div class="controls-inner">
+      <div class="controls-row1">
+        <div class="search-wrap">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="6.5" cy="6.5" r="4.5" />
+            <line x1="10.5" y1="10.5" x2="14" y2="14" />
+          </svg>
+          <input type="search" id="search-input" placeholder="Buscar linguagem…" autocomplete="off"
+            spellcheck="false" />
+        </div>
+        <div class="counter" id="counter"></div>
+      </div>
+      <div class="chips-wrap" id="chips"></div>
+    </div>
+  </div>
+
+  <!-- ── Presentation button ─────────────────────────────────────────── -->
+  <button id="present-btn" title="Modo Apresentação">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="1" y="2" width="14" height="10" rx="1.5"/>
+      <line x1="5" y1="14" x2="11" y2="14"/>
+      <line x1="8" y1="12" x2="8" y2="14"/>
+    </svg>
+    Apresentação
+  </button>
+
+  <!-- ── Main ─────────────────────────────────────────────────────────── -->
+  <main class="page-body">
+    <div class="timeline-track" id="track"></div>
+  </main>
+
+  <script>
+    /* ═══════════════════════════════════════════════════════════════════
+       DATA
+    ═══════════════════════════════════════════════════════════════════ */
+    const langs = {
+      "Assembly": { year: 1949, fam: "special", side: "right", icon: "🔧", desc: "Primeiro passo além do código de máquina puro. Usada até hoje em sistemas embarcados, bootloaders e drivers de baixo nível.", influences: ["Fortran", "C", "Todos os compiladores"] },
+      "Fortran": { year: 1957, fam: "imperative", side: "left", icon: "🔬", desc: "Criada por John Backus na IBM. Primeira linguagem de alto nível amplamente adotada. Ainda dominante em computação científica (NASA, simulações físicas).", influences: ["ALGOL", "BASIC", "C (indiretamente)"] },
+      "LISP": { year: 1958, fam: "functional", side: "right", icon: "λ", desc: "Criada por John McCarthy para IA. Introduziu garbage collection, tipagem dinâmica, funções como valores e recursão. Base do paradigma funcional.", influences: ["Scheme", "Common Lisp", "ML", "Haskell", "Clojure", "JavaScript"] },
+      "COBOL": { year: 1959, fam: "imperative", side: "left", icon: "🏦", desc: "Criada com influência de Grace Hopper para negócios. Roda bilhões de transações bancárias até hoje. Linguagem mais usada em sistemas legados financeiros.", influences: ["PL/I", "Sistemas bancários legados"] },
+      "ALGOL": { year: 1960, fam: "imperative", side: "right", icon: "📐", desc: "'Mãe' das linguagens imperativas modernas. Introduziu blocos de escopo, chamada de procedimentos aninhados e a notação BNF para gramáticas.", influences: ["Pascal", "C", "Ada", "Simula", "Praticamente tudo"] },
+      "Simula": { year: 1967, fam: "oo", side: "left", icon: "🎭", desc: "Criada por Ole-Johan Dahl e Kristen Nygaard na Noruega. Primeira linguagem com classes e herança. Influenciou Alan Kay a criar Smalltalk.", influences: ["Smalltalk", "C++", "Java", "Python"] },
+      "BASIC": { year: 1964, fam: "imperative", side: "right", icon: "💾", desc: "Criada em Dartmouth para ensino. Popularizou a programação com o PC da Microsoft nos anos 80. Antepassado do Visual Basic e VBA.", influences: ["Visual Basic", "VBA", "QBasic"] },
+      "Pascal": { year: 1970, fam: "imperative", side: "left", icon: "🎓", desc: "Criada por Niklaus Wirth para ensino de boas práticas. Muito usada em universidades nos anos 80. Antecessora do Delphi e influência em Modula.", influences: ["Delphi", "Modula-2", "Ada", "Object Pascal"] },
+      "Smalltalk": { year: 1972, fam: "oo", side: "right", icon: "💬", desc: "Criada por Alan Kay no Xerox PARC. Definiu orientação a objetos como a conhecemos: mensagens, herança, polimorfismo. Inspirou a interface gráfica do Mac e Windows.", influences: ["Objective-C", "Java", "Ruby", "Python", "JavaScript", "Swift"] },
+      "C": { year: 1972, fam: "imperative", side: "left", icon: "⚡", desc: "Criada por Dennis Ritchie no Bell Labs junto ao Unix. A linguagem mais influente da história. Base dos sistemas operacionais modernos.", influences: ["C++", "Objective-C", "Java", "C#", "Go", "Rust", "Python", "JavaScript", "Praticamente tudo"] },
+      "ML": { year: 1973, fam: "functional", side: "right", icon: "🧮", desc: "Meta-Language, criada por Robin Milner em Edinburgh. Introduziu inferência de tipos estática. Base do paradigma funcional com tipos.", influences: ["Haskell", "OCaml", "F#", "Rust (tipos)", "Scala", "Elm"] },
+      "Prolog": { year: 1972, fam: "logic", side: "left", icon: "🧠", desc: "Criada por Alain Colmerauer. Define o paradigma lógico-declarativo: você declara fatos e regras, o motor deduz conclusões. Muito usada em IA simbólica.", influences: ["Erlang", "Datalog", "Mercury"] },
+      "Scheme": { year: 1975, fam: "functional", side: "right", icon: "🌀", desc: "Dialeto minimalista de LISP por Guy Steele e Gerald Sussman. Introduziu tail-call optimization e closures de forma rigorosa. Base do livro SICP.", influences: ["Racket", "Clojure", "JavaScript (closures)"] },
+      "Ada": { year: 1980, fam: "imperative", side: "left", icon: "🛡️", desc: "Encomendada pelo Departamento de Defesa dos EUA para sistemas críticos (aviação, mísseis). Forte tipagem estática e suporte a concorrência.", influences: ["Sistemas embarcados críticos"] },
+      "C++": { year: 1985, fam: "oo", side: "right", icon: "🚀", desc: "Bjarne Stroustrup adicionou classes ao C. Dominante em jogos, motores gráficos, sistemas de alto desempenho. 'C com classes' evoluiu para algo muito maior.", influences: ["Java", "C#", "D", "Rust", "Swift"] },
+      "Objective-C": { year: 1984, fam: "oo", side: "left", icon: "🍎", desc: "Criada por Brad Cox combinando C e Smalltalk. Linguagem principal da Apple por 30 anos. Substituída pelo Swift em 2014 mas ainda mantida.", influences: ["Swift (substituída por)"] },
+      "Erlang": { year: 1986, fam: "functional", side: "right", icon: "📡", desc: "Criada pela Ericsson para telecomunicações. Concorrência via atores, tolerância a falhas nativa. Influenciou toda a arquitetura de sistemas distribuídos modernos.", influences: ["Elixir", "Gleam", "Paradigma de Atores"] },
+      "Haskell": { year: 1990, fam: "functional", side: "left", icon: "λ", desc: "Linguagem funcional pura com sistema de tipos avançado. Introduziu type classes, mônadas e lazy evaluation. Influência profunda em Scala, Rust e TypeScript.", influences: ["Scala", "Elm", "PureScript", "Rust (traits)", "TypeScript (tipos)"] },
+      "Python": { year: 1991, fam: "scripting", side: "right", icon: "🐍", desc: "Criada por Guido van Rossum. Filosofia 'legibilidade conta'. Hoje domina IA/ML, ciência de dados, automação e ensino. A linguagem mais popular do mundo.", influences: ["Ruby (filosofia)", "IA/ML ecosystem"] },
+      "Java": { year: 1995, fam: "oo", side: "left", icon: "☕", desc: "'Write once, run anywhere' via JVM. Criada pela Sun Microsystems. Dominou o enterprise por 20 anos. Base do Android. Introduziu o conceito de VM popular.", influences: ["C#", "Kotlin", "Scala", "Groovy", "Android"] },
+      "JavaScript": { year: 1995, fam: "scripting", side: "right", icon: "🌐", desc: "Criada por Brendan Eich em 10 dias para o Netscape. Hoje é a linguagem mais usada do mundo. Evoluiu de scripts simples para Node.js, React, e roda em todo lugar.", influences: ["TypeScript", "CoffeeScript", "Dart (competidor)"] },
+      "Ruby": { year: 1995, fam: "scripting", side: "left", icon: "💎", desc: "Criada por Yukihiro Matsumoto focada em 'alegria do programador'. Ruby on Rails revolucionou o desenvolvimento web em 2004 e influenciou Django, Laravel etc.", influences: ["Crystal", "Elixir (filosofia)", "Rails inspirou Django"] },
+      "PHP": { year: 1994, fam: "scripting", side: "right", icon: "🐘", desc: "Criada por Rasmus Lerdorf para páginas dinâmicas. Roda 75%+ da web (WordPress, Facebook nasceu em PHP). Muito criticada mas imensamente prática.", influences: ["Hack (Facebook)"] },
+      "C#": { year: 2000, fam: "oo", side: "left", icon: "🎯", desc: "Criada pela Microsoft como resposta ao Java. Anders Hejlsberg (criador do Delphi) liderou o projeto. Evoluiu muito: LINQ, async/await, records.", influences: ["TypeScript (mesmo criador)"] },
+      "Scala": { year: 2003, fam: "functional", side: "right", icon: "⚖️", desc: "Criada por Martin Odersky fundindo OO e funcional na JVM. Linguagem do Spark (big data) e de empresas como Twitter e LinkedIn.", influences: ["Kotlin (simplificou)", "Dotty/Scala 3"] },
+      "Go": { year: 2009, fam: "modern", side: "left", icon: "🐹", desc: "Criada no Google por Rob Pike, Ken Thompson e Robert Griesemer. Foco em simplicidade, compilação rápida e concorrência com goroutines. Domina infraestrutura e cloud.", influences: ["Linguagem de DevOps/cloud"] },
+      "Rust": { year: 2010, fam: "modern", side: "right", icon: "🦀", desc: "Criada por Graydon Hoare, patrocinada pela Mozilla. Segurança de memória sem garbage collector via sistema de ownership. Substitui C/C++ em sistemas críticos.", influences: ["Wasm nativo", "Kernel Linux", "Embedded"] },
+      "Kotlin": { year: 2011, fam: "modern", side: "left", icon: "🎪", desc: "Criada pela JetBrains para a JVM. Moderna, concisa, 100% interoperável com Java. Substituiu Java no Android em 2017 por decisão do Google.", influences: ["Android oficial", "Compose UI"] },
+      "TypeScript": { year: 2012, fam: "modern", side: "right", icon: "🔷", desc: "Criada por Anders Hejlsberg na Microsoft. JavaScript com tipagem estática opcional. Hoje é o padrão para projetos web de médio e grande porte.", influences: ["Padrão de fato frontend/backend JS"] },
+      "Swift": { year: 2014, fam: "modern", side: "left", icon: "🦅", desc: "Criada por Chris Lattner na Apple. Substituiu Objective-C para iOS/macOS. Sintaxe moderna, segurança de memória, compile-time checks.", influences: ["Ecossistema Apple"] },
+      "Elixir": { year: 2012, fam: "modern", side: "right", icon: "💜", desc: "Criada por José Valim (brasileiro!) rodando na VM do Erlang. Produtividade de Ruby com confiabilidade de Erlang. Phoenix supera Rails em performance.", influences: ["Phoenix Framework", "Gleam"] },
+    };
+
+    const eras = [
+      { label: "Pioneiros", years: [1940, 1959] },
+      { label: "Fundações", years: [1960, 1969] },
+      { label: "Paradigmas", years: [1970, 1979] },
+      { label: "Explosão das PCs", years: [1980, 1989] },
+      { label: "Internet & OO", years: [1990, 1999] },
+      { label: "Era Moderna", years: [2000, 2015] },
+    ];
+
+    /* ── Family metadata ─────────────────────────────────────────────── */
+    const famMeta = {
+      imperative: { label: "Imperativa", short: "Imperativa", color: "#388bfd" },
+      oo: { label: "Orient. Objetos", short: "OO", color: "#3fb950" },
+      functional: { label: "Funcional", short: "Funcional", color: "#e3b341" },
+      scripting: { label: "Scripting / Web", short: "Scripting", color: "#a371f7" },
+      modern: { label: "Moderna", short: "Moderna", color: "#f47067" },
+      logic: { label: "Lógica", short: "Lógica", color: "#f78166" },
+      special: { label: "Histórica", short: "Histórica", color: "#8b949e" },
+    };
+
+    /* ═══════════════════════════════════════════════════════════════════
+       STATE
+    ═══════════════════════════════════════════════════════════════════ */
+    let activeFam = null;
+    let searchQuery = '';
+    let expandedCard = null;  // currently expanded card element
+
+    const totalLangs = Object.keys(langs).length;
+
+    /* ── Group by era ──────────────────────────────────────────────────── */
+    function getEra(year) {
+      for (const e of eras) if (year >= e.years[0] && year <= e.years[1]) return e.label;
+      return "Recente";
+    }
+
+    const byEra = {};
+    for (const [name, data] of Object.entries(langs)) {
+      const era = getEra(data.year);
+      if (!byEra[era]) byEra[era] = [];
+      byEra[era].push({ name, ...data });
+    }
+    for (const e in byEra) byEra[e].sort((a, b) => a.year - b.year);
+
+    /* ═══════════════════════════════════════════════════════════════════
+       BUILD CHIPS
+    ═══════════════════════════════════════════════════════════════════ */
+    const chipsContainer = document.getElementById('chips');
+
+    // count per family
+    const famCounts = {};
+    for (const d of Object.values(langs)) famCounts[d.fam] = (famCounts[d.fam] || 0) + 1;
+
+    for (const [fam, meta] of Object.entries(famMeta)) {
+      const count = famCounts[fam] || 0;
+      if (!count) continue;
+      const chip = document.createElement('button');
+      chip.className = 'chip';
+      chip.dataset.fam = fam;
+      chip.style.setProperty('--chip-color', meta.color);
+      chip.innerHTML = `<span class="chip-dot"></span>${meta.short} <span style="opacity:.6">${count}</span>`;
+      chip.addEventListener('click', () => {
+        if (activeFam === fam) {
+          activeFam = null;
+          chip.classList.remove('active');
+        } else {
+          document.querySelectorAll('.chip.active').forEach(c => c.classList.remove('active'));
+          activeFam = fam;
+          chip.classList.add('active');
+        }
+        applyFilters();
+      });
+      chipsContainer.appendChild(chip);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       BUILD TIMELINE
+    ═══════════════════════════════════════════════════════════════════ */
+    const track = document.getElementById('track');
+    const nodeEls = {};  // name → card element
+
+    for (const era of [...eras.map(e => e.label), "Recente"]) {
+      if (!byEra[era]) continue;
+
+      // Era badge
+      const eraRow = document.createElement('div');
+      eraRow.className = 'era-row';
+      eraRow.innerHTML = `<div class="era-badge">${era}</div>`;
+      track.appendChild(eraRow);
+
+      // Each language in this era gets its own row
+      for (const langData of byEra[era]) {
+        const row = document.createElement('div');
+        row.className = 'tl-row';
+
+        const color = famMeta[langData.fam]?.color || 'var(--accent-blue)';
+
+        // Dot
+        const dot = document.createElement('div');
+        dot.className = 'tl-dot';
+        dot.style.setProperty('--dot-color', color);
+        row.appendChild(dot);
+
+        // Connector line
+        const connector = document.createElement('div');
+        connector.className = langData.side === 'left' ? 'tl-connector-left' : 'tl-connector-right';
+        connector.style.background = color;
+        row.appendChild(connector);
+
+        // Card
+        const card = makeCard(langData, color);
+        nodeEls[langData.name] = card;
+
+        const leftDiv = document.createElement('div');
+        leftDiv.className = 'tl-left';
+        const rightDiv = document.createElement('div');
+        rightDiv.className = 'tl-right';
+        const centerDiv = document.createElement('div');
+        centerDiv.className = 'tl-center';
+
+        if (langData.side === 'left') {
+          leftDiv.appendChild(card);
+        } else {
+          rightDiv.appendChild(card);
+        }
+
+        row.appendChild(leftDiv);
+        row.appendChild(centerDiv);
+        row.appendChild(rightDiv);
+
+        track.appendChild(row);
+      }
+    }
+
+    /* ── Make card ─────────────────────────────────────────────────────── */
+    function makeCard(data, color) {
+      const card = document.createElement('div');
+      card.className = 'lang-card';
+      card.dataset.name = data.name;
+      card.dataset.fam = data.fam;
+      card.style.setProperty('--card-color', color);
+
+      const inflHtml = data.influences?.length
+        ? `<div class="infl-label">Influenciou →</div>
+       <div class="infl-tags">${data.influences.map(i => `<span class="infl-tag">${i}</span>`).join('')}</div>`
+        : '';
+
+      const famLabel = famMeta[data.fam]?.label || data.fam;
+
+      card.innerHTML = `
+    <button class="card-close" aria-label="Fechar">✕</button>
+    <div class="card-head">
+      <span class="card-name">${data.name}</span>
+    </div>
+    <div class="card-year">${data.year}</div>
+    <div class="card-desc">${data.desc}</div>
+    <div class="card-detail">
+      <div class="card-detail-inner">
+        <div class="card-fam-tag">${famLabel}</div>
+        <p class="card-desc-full">${data.desc}</p>
+        ${inflHtml}
+      </div>
+    </div>
+  `;
+
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.card-close')) {
+          collapseCard(card);
+          return;
+        }
+        toggleCard(card);
+      });
+
+      return card;
+    }
+
+    function toggleCard(card) {
+      if (card.classList.contains('expanded')) {
+        collapseCard(card);
+      } else {
+        if (expandedCard && expandedCard !== card) collapseCard(expandedCard);
+        expandCard(card);
+      }
+    }
+
+    function expandCard(card) {
+      expandedCard = card;
+      card.classList.add('expanded', 'highlighted');
+      card.querySelector('.card-detail').classList.add('open');
+    }
+
+    function collapseCard(card) {
+      card.classList.remove('expanded', 'highlighted');
+      card.querySelector('.card-detail').classList.remove('open');
+      if (expandedCard === card) expandedCard = null;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       FILTER / SEARCH
+    ═══════════════════════════════════════════════════════════════════ */
+    function applyFilters() {
+      let visible = 0;
+
+      for (const [name, card] of Object.entries(nodeEls)) {
+        const data = langs[name];
+        const famMatch = !activeFam || data.fam === activeFam;
+        const searchMatch = !searchQuery || name.toLowerCase().includes(searchQuery);
+        const show = famMatch && searchMatch;
+
+        card.classList.toggle('dimmed', !show);
+        if (show) visible++;
+      }
+
+      const counter = document.getElementById('counter');
+      if (activeFam || searchQuery) {
+        counter.innerHTML = `Exibindo <strong>${visible}</strong> de <strong>${totalLangs}</strong>`;
+      } else {
+        counter.innerHTML = `<strong>${totalLangs}</strong> linguagens`;
+      }
+    }
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      applyFilters();
+    });
+
+    /* ═══════════════════════════════════════════════════════════════════
+       INTERSECTION OBSERVER — fade-in on scroll
+    ═══════════════════════════════════════════════════════════════════ */
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    for (const card of Object.values(nodeEls)) {
+      observer.observe(card);
+    }
+
+    /* ── Init counter ─────────────────────────────────────────────────── */
+    applyFilters();
+
+    /* ═══════════════════════════════════════════════════════════════════
+       PRESENTATION MODE
+    ═══════════════════════════════════════════════════════════════════ */
+    let presentMode = false;
+
+    const presentBtn = document.getElementById('present-btn');
+
+    const presentIconOn = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="2" width="14" height="10" rx="1.5"/><line x1="5" y1="14" x2="11" y2="14"/><line x1="8" y1="12" x2="8" y2="14"/></svg> Apresentação`;
+    const presentIconOff = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="2" y1="2" x2="14" y2="14"/><line x1="14" y1="2" x2="2" y2="14"/></svg> Sair`;
+
+    function enterPresentation() {
+      presentMode = true;
+      document.body.classList.add('presenting');
+      presentBtn.innerHTML = presentIconOff;
+    }
+
+    function exitPresentation() {
+      presentMode = false;
+      document.body.classList.remove('presenting');
+      presentBtn.innerHTML = presentIconOn;
+    }
+
+    presentBtn.addEventListener('click', () => {
+      if (presentMode) exitPresentation();
+      else enterPresentation();
+    });
+
+  </script>
+</body>
+
+</html>
