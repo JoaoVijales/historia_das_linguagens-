@@ -88,7 +88,7 @@
       margin: 0 auto;
     }
 
-.site-header h1 {
+    .site-header h1 {
       font-size: clamp(2.2rem, 6vw, 4rem);
       font-weight: 800;
       letter-spacing: -.04em;
@@ -473,7 +473,7 @@
     }
 
     .card-detail.open {
-      max-height: 400px;
+      max-height: 800px;
       opacity: 1;
     }
 
@@ -523,6 +523,36 @@
       background: rgba(255, 255, 255, .04);
       border: 1px solid var(--border);
       color: var(--text-s);
+    }
+
+    .card-snippet {
+      margin: 10px 0 8px;
+      background: rgba(0, 0, 0, .4);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .snippet-label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-s);
+      padding: 6px 10px 2px;
+    }
+
+    .card-snippet pre {
+      margin: 0;
+      padding: 4px 10px 10px;
+      font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.65;
+      color: #c9d1d9;
+      overflow-x: auto;
+      white-space: pre;
+      tab-size: 2;
     }
 
     .card-close {
@@ -584,7 +614,7 @@
       cursor: pointer;
       font-family: var(--font);
       transition: var(--transition);
-      box-shadow: 0 4px 16px rgba(0,0,0,.4);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .4);
     }
 
     #present-btn:hover {
@@ -689,11 +719,11 @@
         Clique em qualquer linguagem para explorar sua história e influências.</p>
       <div class="hero-stats-wrap">
         <div class="hero-stat">
-          <span class="hero-stat-value" id="total-count">32</span>
+          <span class="hero-stat-value" id="total-count">31</span>
           <span class="hero-stat-label">Linguagens</span>
         </div>
         <div class="hero-stat">
-          <span class="hero-stat-value">1943</span>
+          <span class="hero-stat-value">1949</span>
           <span class="hero-stat-label">Início</span>
         </div>
         <div class="hero-stat">
@@ -729,9 +759,9 @@
   <!-- ── Presentation button ─────────────────────────────────────────── -->
   <button id="present-btn" title="Modo Apresentação">
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
-      <rect x="1" y="2" width="14" height="10" rx="1.5"/>
-      <line x1="5" y1="14" x2="11" y2="14"/>
-      <line x1="8" y1="12" x2="8" y2="14"/>
+      <rect x="1" y="2" width="14" height="10" rx="1.5" />
+      <line x1="5" y1="14" x2="11" y2="14" />
+      <line x1="8" y1="12" x2="8" y2="14" />
     </svg>
     Apresentação
   </button>
@@ -787,6 +817,265 @@
       { label: "Internet & OO", years: [1990, 1999] },
       { label: "Era Moderna", years: [2000, 2015] },
     ];
+
+    /* ── Code snippets ───────────────────────────────────────────────── */
+    const snippets = {
+      "Assembly": `global _start
+section .data
+  msg db 'Oi', 0Ah
+  len equ 3
+section .text
+_start:
+  mov eax, 4   ; sys_write
+  mov ebx, 1   ; stdout
+  mov ecx, msg ; endereço
+  mov edx, len ; tamanho
+  int 0x80     ; syscall`,
+
+      "Fortran": `PROGRAM Cientifico
+  REAL :: vetor(5) = [1,2,3,4,5]
+  PRINT *, 'Soma:  ', SUM(vetor)
+  PRINT *, 'Max:   ', MAXVAL(vetor)
+  PRINT *, 'Media: ', SUM(vetor)/5
+END PROGRAM`,
+
+      "LISP": `(defun fatorial (n)
+  (if (<= n 1) 1
+    (* n (fatorial (- n 1)))))
+
+(mapcar #'fatorial '(1 2 3 4 5))
+; => (1 2 6 24 120)`,
+
+      "COBOL": `IDENTIFICATION DIVISION.
+PROGRAM-ID. BANCO.
+WORKING-STORAGE SECTION.
+  01 SALDO  PIC 9(7)V99 VALUE 1500.00.
+  01 NOME   PIC A(10)   VALUE "JOAO".
+PROCEDURE DIVISION.
+  DISPLAY NOME " R$ " SALDO.
+  STOP RUN.`,
+
+      "ALGOL": `begin
+  integer i, soma;
+  soma := 0;
+  for i := 1 step 1 until 10 do
+    soma := soma + i;
+  print(soma)   // 55
+end`,
+
+      "Simula": `Class Ponto(x, y);
+  Real x, y;
+Begin
+  OutText("Ponto: (");
+  OutFix(x, 1, 0); OutText(",");
+  OutFix(y, 1, 0); OutText(")")
+End;
+Ref(Ponto) p;
+p :- New Ponto(3, 4);`,
+
+      "BASIC": `10 PRINT "HELLO, WORLD!"
+20 FOR I = 1 TO 5
+30   PRINT I; " ao quadrado ="; I*I
+40 NEXT I
+50 END`,
+
+      "Pascal": `function Fatorial(n: Integer): Integer;
+begin
+  if n <= 1 then Fatorial := 1
+  else Fatorial := n * Fatorial(n - 1)
+end;
+begin
+  WriteLn(Fatorial(5))  { 120 }
+end.`,
+
+      "Smalltalk": `| col |
+col := OrderedCollection new.
+col add: 'Olá'; add: 'Mundo'.
+col do: [:item |
+  Transcript show: item; nl].`,
+
+      "C": `#include <stdio.h>
+void dobrar(int *n) { *n *= 2; }
+int main() {
+    int x = 21;
+    dobrar(&x);        /* passa endereço */
+    printf("%d\\n", x); /* 42 */
+    return 0;
+}`,
+
+      "ML": `fun fac 0 = 1
+  | fac n = n * fac (n - 1)
+
+fun map _ []      = []
+  | map f (x::xs) = f x :: map f xs
+
+val v = fac 5  (* => 120 *)`,
+
+      "Prolog": `pai(tom, bob).
+pai(bob, ann).
+
+avo(X, Z) :- pai(X, Y), pai(Y, Z).
+
+?- avo(tom, ann).   % true`,
+
+      "Scheme": `(define (fib n)
+  (cond ((= n 0) 0)
+        ((= n 1) 1)
+        (else (+ (fib (- n 1))
+                 (fib (- n 2))))))
+(fib 10) ; => 55`,
+
+      "Ada": `with Ada.Text_IO;
+procedure Ola is
+   X : Integer := 42;
+begin
+   Ada.Text_IO.Put_Line
+     ("X =" & Integer'Image(X));
+end Ola;`,
+
+      "C++": `class Forma {
+public:
+    virtual double area() const = 0;
+};
+class Circulo : public Forma {
+    double r;
+public:
+    Circulo(double r) : r(r) {}
+    double area() const override {
+        return 3.14159 * r * r;
+    }
+};`,
+
+      "Objective-C": `@interface Carro : NSObject
+@property NSString *modelo;
+- (void)buzinar;
+@end
+
+@implementation Carro
+- (void)buzinar {
+    NSLog(@"%@ faz bip!", self.modelo);
+}
+@end`,
+
+      "Erlang": `-module(ola).
+loop() ->
+  receive
+    {ola, Nome} ->
+      io:format("Oi, ~s!~n", [Nome]),
+      loop();
+    parar -> ok
+  end.`,
+
+      "Haskell": `quicksort :: Ord a => [a] -> [a]
+quicksort [] = []
+quicksort (x:xs) =
+  quicksort [y | y <- xs, y <= x]
+  ++ [x] ++
+  quicksort [y | y <- xs, y > x]`,
+
+      "Python": `primos = [n for n in range(2, 20)
+          if all(n % i != 0
+                 for i in range(2, n))]
+print(primos)
+# [2, 3, 5, 7, 11, 13, 17, 19]`,
+
+      "Java": `public class Ola {
+    public static void main(String[] args) {
+        var lista = List.of("Java", "Mundo");
+        lista.stream()
+             .map(String::toUpperCase)
+             .forEach(System.out::println);
+    }
+}`,
+
+      "JavaScript": `const duplicar = arr =>
+  arr.map(n => n * 2);
+
+fetch('/api/dados')
+  .then(r => r.json())
+  .then(dados => console.log(dados));`,
+
+      "Ruby": `[1, 2, 3, 4, 5]
+  .select(&:odd?)
+  .map { |n| n ** 2 }
+  .each { |n| puts n }
+# => 1, 9, 25`,
+
+      "PHP": `<?php
+$nomes = ['Ana', 'João', 'Maria'];
+foreach ($nomes as $nome) {
+    echo "Olá, $nome!\\n";
+}`,
+
+      "C#": `var numeros = Enumerable.Range(1, 10);
+var resultado = numeros
+    .Where(n => n % 2 == 0)
+    .Select(n => n * n)
+    .ToList();
+resultado.ForEach(Console.WriteLine);`,
+
+      "Scala": `case class Ponto(x: Double, y: Double)
+
+val pontos = List(Ponto(1,2), Ponto(3,4))
+val distancias = pontos.map { p =>
+  math.sqrt(p.x * p.x + p.y * p.y)
+}`,
+
+      "Go": `func soma(nums ...int) int {
+    total := 0
+    for _, n := range nums {
+        total += n
+    }
+    return total
+}
+canal := make(chan int)
+go func() { canal <- soma(1, 2, 3) }()
+fmt.Println(<-canal) // 6`,
+
+      "Rust": `fn maior<T: PartialOrd>(lista: &[T]) -> &T {
+    let mut max = &lista[0];
+    for item in lista {
+        if item > max { max = item; }
+    }
+    max
+}`,
+
+      "Kotlin": `data class Usuario(val nome: String, val idade: Int)
+
+val usuarios = listOf(
+    Usuario("Ana", 25), Usuario("Bob", 17))
+val adultos = usuarios
+    .filter { it.idade >= 18 }
+    .map { it.nome }`,
+
+      "TypeScript": `interface Repositorio<T> {
+  buscar(id: number): Promise<T>;
+  salvar(item: T): Promise<void>;
+}
+
+async function buscarUsuario(
+  repo: Repositorio<Usuario>, id: number
+) {
+  return await repo.buscar(id);
+}`,
+
+      "Swift": `enum Resultado<T> {
+    case sucesso(T)
+    case falha(Error)
+}
+if case .sucesso(let valor) = resultado {
+    print("Valor: \\(valor)")
+}`,
+
+      "Elixir": `defmodule Transforma do
+  def processar(lista) do
+    lista
+    |> Enum.filter(&(&1 > 0))
+    |> Enum.map(&(&1 * 2))
+    |> Enum.sum()
+  end
+end`,
+    };
 
     /* ── Family metadata ─────────────────────────────────────────────── */
     const famMeta = {
@@ -913,6 +1202,10 @@
     }
 
     /* ── Make card ─────────────────────────────────────────────────────── */
+    function escHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
     function makeCard(data, color) {
       const card = document.createElement('div');
       card.className = 'lang-card';
@@ -927,6 +1220,11 @@
 
       const famLabel = famMeta[data.fam]?.label || data.fam;
 
+      const snippet = snippets[data.name];
+      const snippetHtml = snippet
+        ? `<div class="card-snippet"><span class="snippet-label">Exemplo</span><pre>${escHtml(snippet)}</pre></div>`
+        : '';
+
       card.innerHTML = `
     <button class="card-close" aria-label="Fechar">✕</button>
     <div class="card-head">
@@ -938,6 +1236,7 @@
       <div class="card-detail-inner">
         <div class="card-fam-tag">${famLabel}</div>
         <p class="card-desc-full">${data.desc}</p>
+        ${snippetHtml}
         ${inflHtml}
       </div>
     </div>
